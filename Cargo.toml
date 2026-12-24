@@ -1,0 +1,21 @@
+[package]
+name = "sentra"
+version = "0.1.0"
+edition = "2021"
+description = "A fast website security scanner: HTTPS, security headers, TLS certificate, cookie flags, and mixed content, with a score and clear recommendations."
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = "1"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+webpki-roots = "0.26"
+x509-parser = "0.16"
+tiny_http = "0.12"
+rustls-native-certs = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
